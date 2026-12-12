@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    // TypeScript 7 is used to type-check only (noEmit); Wrangler bundles
+    // the code with esbuild.
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "@cloudflare/workers-types"],
+    "lib": ["ES2022"]
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts"]
+}

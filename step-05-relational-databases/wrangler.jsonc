@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-05",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-13",
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_id": "06850c30-3fcd-4542-9693-a2f8ad79efbd",
+      "database_name": "auth_db"
+    }
+  ]
+}

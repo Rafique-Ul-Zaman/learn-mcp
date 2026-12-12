@@ -1,0 +1,17 @@
+# .dev.vars.example — placeholder values for local development
+# Copy to .dev.vars and replace with real values. Never commit .dev.vars.
+#
+# Step 04 uses Better Auth on Cloudflare D1. The values below are local
+# placeholders; production secrets are set with `wrangler secret put`.
+
+# A long random string used to sign Better Auth's JWTs (e.g. 64+ chars).
+# Generate one with: node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+BETTER_AUTH_SECRET=change-me-to-a-long-random-secret
+
+# The base URL the Worker is reachable at, e.g. http://127.0.0.1:8787
+# (local) or https://learn-mcp-step-04.<account>.workers.dev (production).
+# Better Auth uses this to build absolute URLs (OAuth callbacks, discovery).
+BETTER_AUTH_URL=http://127.0.0.1:8787
+
+# The OAuth scopes this server grants to MCP clients.
+MCP_OAUTH_SCOPES=mcp

@@ -1,0 +1,17 @@
+# .dev.vars.example — placeholder values for local development
+# Copy to .dev.vars and replace with real values. Never commit .dev.vars.
+
+# A long random string used to sign Better Auth's JWTs (e.g. 64+ chars).
+# Generate one with: node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+BETTER_AUTH_SECRET=change-me-to-a-long-random-secret
+
+# The base URL the Worker is reachable at, e.g. http://127.0.0.1:8787
+# (local) or https://learn-mcp-step-05.<account>.workers.dev (production).
+BETTER_AUTH_URL=http://127.0.0.1:8787
+
+# Neon Postgres: the connection string of your step-05 branch, using the
+# POOLED endpoint (the host contains "-pooled"). Create it in the Neon
+# console under Branches > step-05 > Connection Details.
+# NEVER commit the real value — set it with `wrangler secret put NEON_DATABASE_URL`
+# for the deployed Worker, and keep the local one only in .dev.vars.
+NEON_DATABASE_URL=postgresql://USER:PASSWORD@ep-xxx-pooled.us-east-1.on.neon.tech/neondb?sslmode=require

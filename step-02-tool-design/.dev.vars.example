@@ -1,0 +1,9 @@
+# .dev.vars.example — placeholder values for local development
+# Copy to .dev.vars and replace with real values. Never commit .dev.vars.
+#
+# Step 02 uses a Workers KV namespace bound as NOTES (configured in
+# wrangler.jsonc via `wrangler kv namespace create NOTES`), which does
+# not need a secret. This file is kept so the convention stays the same
+# across steps.
+
+# No secrets required for this step yet.
