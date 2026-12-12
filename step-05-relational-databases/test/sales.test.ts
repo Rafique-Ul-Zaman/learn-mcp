@@ -1,12 +1,16 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
-import { resolve } from "path";
+import { resolve, dirname } from "path";
+import { fileURLToPath } from "url";
 
-const content = readFileSync(resolve("./src/index.ts"), "utf-8");
-const authContent = readFileSync(resolve("./src/auth.ts"), "utf-8");
-const neonContent = readFileSync(resolve("./src/neon.ts"), "utf-8");
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const root = resolve(__dirname, "..");
+
+const content = readFileSync(resolve(root, "src/index.ts"), "utf-8");
+const authContent = readFileSync(resolve(root, "src/auth.ts"), "utf-8");
+const neonContent = readFileSync(resolve(root, "src/neon.ts"), "utf-8");
 const migration002 = readFileSync(
-  resolve("./db/migrations/002_normalized_sales.sql"),
+  resolve(root, "db/migrations/002_normalized_sales.sql"),
   "utf-8"
 );
 
@@ -82,7 +86,7 @@ describe("Step 05: Relational Databases with Neon", () => {
 
   it("keeps the raw spreadsheet in staging, unnormalized on purpose", () => {
     const migration001 = readFileSync(
-      resolve("./db/migrations/001_flat_staging.sql"),
+      resolve(root, "db/migrations/001_flat_staging.sql"),
       "utf-8"
     );
     expect(migration001).toContain("staging.flat_sales");
@@ -90,7 +94,7 @@ describe("Step 05: Relational Databases with Neon", () => {
   });
 
   it("has a migration runner that records which files ran", () => {
-    const runner = readFileSync(resolve("./db/migrate.mjs"), "utf-8");
+    const runner = readFileSync(resolve(root, "db/migrate.mjs"), "utf-8");
     expect(runner).toContain("CREATE TABLE IF NOT EXISTS migrations");
     expect(runner).toContain("INSERT INTO migrations");
   });
